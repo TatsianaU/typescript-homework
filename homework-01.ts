@@ -45,3 +45,21 @@ console.log(notify(preferred1, "Ваш заказ в пути"));
 // Способ 2: явная аннотация Channel сразу ограничивает значение переменной.
 let preferred2: Channel = "push";
 console.log(notify(preferred2, "Ваш заказ в пути"));
+
+// Задание 3. Что даёт strict.
+//
+// В этом файле две заготовки с ошибками:
+// 1. У параметра text нет типа
+// 2. В переменную title типа string записывается null.
+//
+// Со строгим режимом TypeScript показывает две ошибки. Параметр text получает неявный тип any (Parameter 'text' implicitly has an 'any' type).
+//
+// null нельзя записать в переменную типа string (Type 'null' is not assignable to type 'string').
+//
+// С флагом --strict false обе ошибки исчезают, так как проверка перестаёт их замечать.
+//
+// Запуск node strict-test.ts всё равно падает. title равен null, поэтому title.length даёт TypeError: Cannot read properties of null.
+//
+// Строгий режим поймал бы это до запуска и запретил бы присваивание null переменной типа string. Выключенный strict оставляет ту же ошибку в программе, которая проявляется уже при выполнении.
+//
+// После проверки этот файл нужно удалить. Иначе он мешает команде npx tsc --noEmit.
