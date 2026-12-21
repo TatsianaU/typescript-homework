@@ -49,6 +49,51 @@ console.log(describeMovie(chronicle));
 // const invalidDirector: Person = { name: "Игорь" };
 // Ошибка: отсутствует обязательное свойство country
 
+interface WeatherDTO {
+  city_name: string;
+  temp_c: number;
+  measured_at: string;
+  wind_speed?: number;
+}
+
+interface Weather {
+  readonly city: string;
+  temperature: number;
+  measuredAt: Date;
+  windSpeed?: number;
+}
+
+function mapWeatherDto(dto: WeatherDTO): Weather {
+  const weather: Weather = {
+    city: dto.city_name,
+    temperature: dto.temp_c,
+    measuredAt: new Date(dto.measured_at),
+  };
+
+  if (dto.wind_speed !== undefined) {
+    weather.windSpeed = dto.wind_speed;
+  }
+
+  return weather;
+}
+
+const dto: WeatherDTO = JSON.parse(
+  '{"city_name":"Пермь","temp_c":-3,"measured_at":"2026-11-20T09:00:00Z","wind_speed":4}'
+);
+
+const weather = mapWeatherDto(dto);
+
+console.log(weather);
+console.log(weather.measuredAt.getFullYear());
+console.log(weather.windSpeed);
+
+const dtoWithoutWind: WeatherDTO = JSON.parse(
+  '{"city_name":"Пермь","temp_c":-3,"measured_at":"2026-11-20T09:00:00Z"}'
+);
+
+const weatherWithoutWind = mapWeatherDto(dtoWithoutWind);
+
+console.log(weatherWithoutWind);
 
 // ЗАДАЧА 3. Почему так?
 
